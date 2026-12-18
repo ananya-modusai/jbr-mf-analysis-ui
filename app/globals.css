@@ -1,0 +1,192 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/*
+ * Modus design tokens. Tailwind 4 is configured here: there is no tailwind.config file.
+ * The default palettes, type sizes, radii and shadows are cleared on purpose, so a class such as
+ * bg-purple-500, text-3xl or shadow-lg produces nothing. Use the steps below.
+ */
+@theme {
+  /* One graphite ramp for every grey. */
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-black: #000000;
+  --color-gray-50: #fafafa; /* app frame, sidebar, hover wash */
+  --color-gray-100: #f4f4f5; /* empty bar track, muted fill, active nav item */
+  --color-gray-200: #ebebed; /* every border and divider */
+  --color-gray-300: #d4d4d8; /* input stroke, neutral status dot */
+  --color-gray-400: #a1a1a6; /* decorative icons only, too light for text */
+  --color-gray-500: #737378; /* sublines, table headers, placeholders */
+  --color-gray-600: #52525a; /* labels, legends, sidebar text */
+  --color-gray-700: #3f3f46; /* status words, secondary values */
+  --color-gray-800: #27272a;
+  --color-gray-900: #171717; /* titles, figures, primary text, tooltips */
+
+  /* The brand navy ramp. 700 is the brand colour: primary action, active tab, selection. */
+  --color-blue-50: #f2f6fb;
+  --color-blue-100: #e3ebf6;
+  --color-blue-200: #c9d8ee;
+  --color-blue-300: #9bb5db;
+  --color-blue-400: #5b85c2;
+  --color-blue-500: #2456a0;
+  --color-blue-600: #0b3a7a;
+  --color-blue-700: #00285b;
+  --color-blue-800: #001f47;
+  --color-blue-900: #00152f;
+
+  /* State colours. Each one always sits next to the word it means. */
+  --color-red-50: #fef2f2;
+  --color-red-200: #fecaca;
+  --color-red-500: #ef4444;
+  --color-red-600: #dc2626;
+  --color-red-700: #b91c1c;
+  --color-red-800: #991b1b;
+  --color-amber-50: #fffbeb;
+  --color-amber-200: #fde68a;
+  --color-amber-600: #d97706;
+  --color-amber-700: #b45309;
+  --color-amber-800: #92400e;
+  --color-green-50: #f0fdf4;
+  --color-green-200: #bbf7d0;
+  --color-green-600: #16a34a;
+  --color-green-700: #15803d;
+  --color-green-800: #166534;
+
+  /* Type. 11px is the floor and belongs to chart axes. */
+  --text-*: initial;
+  --text-axis: 11px;
+  --text-axis--line-height: 16px;
+  --text-xs: 12px;
+  --text-xs--line-height: 16px;
+  --text-body: 13px;
+  --text-body--line-height: 20px;
+  --text-sm: 14px;
+  --text-sm--line-height: 20px;
+  --text-base: 16px;
+  --text-base--line-height: 24px;
+  --text-lg: 18px;
+  --text-lg--line-height: 24px;
+  --text-2xl: 24px;
+  --text-2xl--line-height: 32px;
+  --text-figure: 30px;
+  --text-figure--line-height: 32px;
+  --text-figure--letter-spacing: -0.025em;
+  --text-display: 56px;
+  --text-display--line-height: 56px;
+  --text-display--letter-spacing: -0.025em;
+
+  /* Corners: mark for legend swatches, sm for menu rows, md for controls, lg and xl for surfaces. */
+  --radius-*: initial;
+  --radius-mark: 2px;
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-xl: 12px;
+
+  /* Shadows exist only for things that float above the page. */
+  --shadow-*: initial;
+  --shadow-tooltip: 0 4px 16px rgb(0 0 0 / 0.16);
+  --shadow-popover: 0 8px 24px rgb(0 0 0 / 0.08);
+  --shadow-panel: 0 8px 40px rgb(0 0 0 / 0.16);
+
+  --default-transition-duration: 150ms;
+  --default-transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Where the donut panel and its list sit side by side. */
+  --breakpoint-wide: 1360px;
+}
+
+/* Role names, so components added from shadcn/ui pick up the same colours. */
+:root {
+  --background: var(--color-white);
+  --foreground: var(--color-gray-900);
+  --card: var(--color-white);
+  --card-foreground: var(--color-gray-900);
+  --popover: var(--color-white);
+  --popover-foreground: var(--color-gray-900);
+  --primary: var(--color-blue-700);
+  --primary-foreground: var(--color-white);
+  --secondary: var(--color-gray-100);
+  --secondary-foreground: var(--color-gray-900);
+  --muted: var(--color-gray-100);
+  --muted-foreground: var(--color-gray-500);
+  --accent: var(--color-gray-100);
+  --accent-foreground: var(--color-gray-900);
+  --destructive: var(--color-red-600);
+  --border: var(--color-gray-200);
+  --input: var(--color-gray-300);
+  --ring: #234f95;
+}
+
+@theme inline {
+  --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+}
+
+@layer base {
+  *,
+  ::before,
+  ::after {
+    border-color: var(--color-gray-200);
+  }
+  body {
+    background: var(--color-white);
+    color: var(--color-gray-900);
+    font-feature-settings: "cv11", "ss03";
+    -webkit-font-smoothing: antialiased;
+  }
+  /* Tailwind 4 leaves the arrow cursor on buttons. */
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+  ::placeholder {
+    color: var(--color-gray-500);
+    opacity: 1;
+  }
+  ::selection {
+    background: var(--color-blue-200);
+  }
+  /* One focus treatment for the whole app. */
+  :where(:focus-visible) {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  /* One icon weight for the whole app. */
+  .lucide {
+    stroke-width: 1.5;
+  }
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-gray-300) transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
